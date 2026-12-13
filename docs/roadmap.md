@@ -1,25 +1,28 @@
 # Roadmap
 
-## v0.1 — kit operacional
+## v0.1 · Delivered
 
-Configuração nativa, Orquestrador principal, Developer, QA, catálogo manual,
-workflow Git e validação offline. Próximo marco: registrar um ciclo real completo
-em um projeto de teste, com branch, diff e revisão humana.
+The [workflow](../workflows/implement-feature.md) coordinates Developer and
+QA in one checkout under a human operator. The kit includes native Codex
+configuration, role-specific model selection, a manual registry, catalog
+preflight and offline validation. [Evaluation scenarios](../evaluations/scenarios.md)
+separate reported agent runs from reproducible regression tests.
 
-## v0.2 — memória e catálogo
+## v0.2 · Planned
 
-Projetar SQLite local com isolamento por projeto, retenção, exclusão e migrações.
-Implementar consultas e reconciliar decisões com o código atual. Só considerar
-entregue quando testes de persistência e separação de projetos passarem.
+| Area | Status | Proposed outcome |
+| --- | --- | --- |
+| Multi-project support | Planned | Select an authorized local repository and verify its Git root before work begins. |
+| Project context | Planned | Load the selected project's conventions, constraints and test instructions without mixing repositories. |
+| Persistent memory | Planned | Investigate local storage for decisions, history and working context. Test project separation, retention and deletion. |
+| GitHub integration | Planned | Use Issues to manage the backlog, acceptance criteria and task progress. |
+| Evaluation and observability | Planned | Record role execution, checks and outcomes consistently so comparable runs and failures can be reviewed. |
+| Security and isolation | Planned | Narrow permissions by role and test that out-of-scope writes are blocked. |
 
-## v0.3 — MCP próprio
+## Beyond v0.2
 
-Implementar servidor com operações mínimas de leitura do catálogo e decisões;
-validar entradas, caminhos permitidos e autenticação quando aplicável. Adicionar
-testes de protocolo e permissões antes de expor escrita. Nenhum endpoint existe hoje.
+A custom MCP server remains a proposal. Evaluate a dedicated orchestrator,
+dashboard or additional roles only after comparing single-agent and team
+runs on equivalent tasks. Document negative results as well as gains.
 
-## Depois de evidências
-
-Comparar agente único versus equipe em tarefas equivalentes antes de criar
-orquestrador TypeScript/Agents SDK, telemetria, dashboard React ou novos papéis.
-Exigir ganhos medidos em qualidade/custo/tempo e documentar resultados negativos.
+**Licensing decision pending.**
