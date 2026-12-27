@@ -1,0 +1,59 @@
+.stage {display:contents}
+.office.workspace {
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
+  gap:12px;padding:14px 3% 20px;position:relative
+}
+.workspace .stage {display:grid;place-items:center;container-type:size;align-self:stretch;min-height:0}
+.workspace .scene {width:min(100%,128cqh,1150px)}
+.chat {
+  background:white;border:1px solid #c3d8d5;box-shadow:0 5px 16px #1c4a5312;
+  border-radius:18px;padding:13px 17px;display:flex;flex-direction:column;gap:9px;
+  width:min(100%,820px);justify-self:center;max-height:48dvh;overflow:auto
+}
+.workspace:has(.expanded) .stage {visibility:hidden}
+.chat.expanded {position:absolute;inset:14px 3% 20px;width:94%;max-height:none}
+.chat-top,.chat-bottom,.chat-top strong,.entry-box,.decisions {display:flex;align-items:center;gap:10px}
+.chat-top strong {font-size:14px;gap:7px}
+.phase {font-size:12px;font-weight:750;color:#157060;background:#e7f6ef;padding:4px 10px;border-radius:10px}
+.expand {margin-left:auto;padding:4px;color:var(--muted)}
+.transcript {min-width:0;max-width:100%;overflow-wrap:anywhere;overflow:auto;max-height:74px;font-size:14px;scrollbar-width:thin}
+.transcript:empty {display:none}
+.chat-message>b {display:block;font-size:13px;color:#157060;margin-bottom:3px}
+.chat-message+.chat-message {margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.chat-message {min-width:0}
+.expanded .chat-message {padding-inline-end:6px}
+.expanded .message-body {font-size:15px}
+.expanded .transcript {flex:1;max-height:none;display:block}
+.entry-box {border:1px solid #ccdcdf;border-radius:12px;padding:7px;background:#f7fafb;flex:none}
+.entry-box:focus-within {border-color:#148472;box-shadow:0 0 0 2px #a5efdd77}
+textarea {font:inherit;color:inherit;font-size:15px;resize:none;border:0;outline:0;flex:1;min-width:0;padding:4px 6px;background:none}
+.chat .send,.respond,.decisions button {background:#106f62;color:white;font-weight:750;padding:11px 16px;border-radius:10px;font-size:14px}
+.chat .send:hover,.respond:hover,.decisions button:hover {background:var(--nav)}
+button:disabled {cursor:not-allowed;opacity:.56}
+.chat-bottom {justify-content:space-between;flex-wrap:wrap}
+.interrupt {font-size:13px;color:#ab3b27;font-weight:800}
+.hint {color:#874016;font-size:13px;overflow-wrap:anywhere}
+.hint button {font-weight:800;text-decoration:underline}
+.respond {background:#865818}
+.review {border-top:1px solid var(--line);padding:14px 0;display:grid;gap:12px}
+.review p {font:13px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf3f4;padding:12px;border-radius:10px}
+.review fieldset {min-width:0;display:grid;gap:9px;border:1px solid var(--line);border-radius:10px}
+.review legend,.review label {font-size:14px;overflow-wrap:anywhere}
+.review legend {font-weight:800}
+.review input[type=radio] {width:auto;margin-right:6px}
+.review input:not([type]) {width:100%;cursor:text;border:1px solid var(--line);padding:8px}
+.decisions {flex-wrap:wrap}
+.decisions button {font-size:13px;padding:10px}
+.decisions button:not(:first-child) {background:#f2e8e5;color:#872b1c}
+@media(max-width:850px),(max-height:570px) {
+  .office.workspace {display:flex;padding:12px}
+  .workspace .stage {container-type:normal}
+  .workspace .scene {width:min(100%,600px)}
+  .chat {padding:12px;max-height:65dvh}
+  .chat.expanded {position:relative;inset:auto;width:100%;height:70dvh}
+  .workspace:has(.expanded) .stage {display:none}
+  .workspace .send {padding:10px}
+  .chat-top {gap:5px;flex-wrap:wrap}
+  .chat-top strong {font-size:13px}
+  header {flex-wrap:wrap}
+}

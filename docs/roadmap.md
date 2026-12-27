@@ -8,6 +8,12 @@ configuration, role-specific model selection, a manual registry, catalog
 preflight and offline validation. [Evaluation scenarios](../evaluations/scenarios.md)
 separate reported agent runs from reproducible regression tests.
 
+## Studio · Local preview
+
+[DevTeam AI Studio](../studio/README.md) controls one conversation it creates
+or observes an external session. A separate demo exercises the interface offline.
+Coverage across CLI versions and transports remains to be evaluated.
+
 ## v0.2 · Planned
 
 | Area | Status | Proposed outcome |
@@ -21,8 +27,8 @@ separate reported agent runs from reproducible regression tests.
 
 ## Beyond v0.2
 
-A custom MCP server remains a proposal. Evaluate a dedicated orchestrator,
-dashboard or additional roles only after comparing single-agent and team
+A custom MCP server remains a proposal. Evaluate a dedicated orchestrator
+or additional roles only after comparing single-agent and team
 runs on equivalent tasks. Document negative results as well as gains.
 
 **Licensing decision pending.**

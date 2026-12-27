@@ -39,6 +39,40 @@ and risks for human review. Command approval never authorizes integration.
   [model tests](../tests/test_models.py) and [registry tests](../tests/test_validate.py)
   run separately from live agent evaluations.
 
+## Optional Studio adapter
+
+The [Studio](../studio/README.md) is a separate local build. A Python adapter
+serves the compiled React application and a session snapshot on loopback.
+It launches the existing CLI through the system path, exchanges JSON over
+stdio and reads only the selected root and children linked by
+`subAgentActivity.agentThreadId`. It checks the checkout, parent and role
+before projecting public fields. Observation and demo modes reject control
+actions.
+
+In control mode a per-launch key protects snapshots, actions and project
+selection. The adapter serializes selection with actions. A preview ticket
+binds one inspected path, canonical Git state, expected models and current
+conversation. Confirmation rechecks the destination and the current agents,
+then validates a new Codex thread before retiring the previous controller.
+Each send, interrupt or approval must name the current run. Drafts and
+request IDs are scoped to the run. Only an already trusted root is eligible.
+The [project guide](../studio/README.md#open-another-local-project) covers
+roles, permissions and conservative switching limits.
+
+The controller owns the thread returned by `thread/start`. Subsequent
+`turn/start` calls send just the new message and a client ID. A version guard
+serializes actions. The adapter correlates replies and server requests by ID,
+expires pending requests, and targets `turn/interrupt` at the main turn.
+It reads the same thread to reconcile a lost response. The browser never
+chooses a target thread, RPC method or permissions. After a broken stdio
+connection the controller cannot issue new turns on that thread.
+
+The browser derives the room, speech bubbles, activity panel and history from
+one typed event list. Stable event IDs prevent duplicates. Execution state
+comes from turns. A QA verdict comes from an explicit prefix in its reply.
+Disconnects leave a marked, stale snapshot. Demo data requires a separate
+startup mode. Git and Codex remain responsible for changes and approvals.
+
 ## Using another repository
 
 Each session targets one authorized checkout. The [manual registry](../projects/README.md)

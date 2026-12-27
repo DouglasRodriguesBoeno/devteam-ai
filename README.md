@@ -6,7 +6,10 @@ checks it, and you decide whether to accept the diff.
 
 The goal is to make AI-assisted changes reviewable in Git. Edits and tests
 run locally. Codex may send context to cloud models and consume account
-quota. The kit adds no server or separate agent runtime.
+quota. The core kit runs without a separate server. An optional
+[DevTeam AI Studio](studio/README.md) lets you [open a local checkout](studio/README.md#open-another-local-project), start a task, continue the
+conversation and review supported Codex requests in a local pixel-art office.
+You can also observe an external session in read-only mode or play a demo.
 
 For example, the E02 fix makes the validator report the file path, line and
 column when it encounters malformed registry JSON.

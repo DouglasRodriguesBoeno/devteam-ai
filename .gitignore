@@ -16,6 +16,7 @@ __pycache__/
 .venv/
 node_modules/
 dist/
+studio/dist-preview/
 coverage/
 *.log
 .DS_Store
